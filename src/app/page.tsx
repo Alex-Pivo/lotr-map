@@ -1,9 +1,19 @@
-import Image from "next/image";
+'use client';
+
+import { useState } from 'react';
+import MapCanvas from './components/3d/MapCanvas';
 
 export default function Home() {
+  // Флаг: закончилось ли интро
+  const [introFinished, setIntroFinished] = useState(false);
+
   return (
-    <div className="flex items-center justify-center h-screen">
-        <h1 className="text-4xl text-white">Карта Средиземья скоро появится здесь...</h1>
+    // Если интро не закончено, блокируем скролл через overflow-hidden
+    <div className={`relative w-full ${introFinished ? 'h-[500vh]' : 'h-screen overflow-hidden'} bg-black`}>
+      
+      {/* Передаем функцию завершения интро в Canvas */}
+      <MapCanvas onIntroComplete={() => setIntroFinished(true)} />
+
     </div>
   );
 }
